@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { attendanceMarks, gradeSubmission, gradingChanged, submissionSummary, type Question, type ShortQuestion } from 'portal-shared';
+import { attendanceMarks, gradeSubmission, gradingChanged, type Question, type ShortQuestion } from 'portal-shared';
 
 const questions: Question[] = [
   { type: 'single', question: 'Q1', options: ['A', 'B'], answer: 0, marks: 2 },
@@ -109,20 +109,5 @@ describe('attendanceMarks', () => {
   it('never goes below 0', () => {
     expect(attendanceMarks(10, 130)).toBe(0);
     expect(attendanceMarks(10, 600)).toBe(0);
-  });
-});
-
-describe('submissionSummary', () => {
-  it('returns count, average, highest and lowest score', () => {
-    expect(submissionSummary([{ score: 8 }, { score: 4 }, { score: 10 }])).toEqual({
-      count: 3,
-      average: 22 / 3,
-      highest: 10,
-      lowest: 4,
-    });
-  });
-
-  it('handles no submissions', () => {
-    expect(submissionSummary([])).toEqual({ count: 0, average: null, highest: null, lowest: null });
   });
 });

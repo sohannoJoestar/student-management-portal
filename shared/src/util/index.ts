@@ -6,7 +6,6 @@ export * from './grading';
 export * from './late-policy';
 export * from './questions';
 export * from './sections';
-export * from './submission-summary';
 
 export * from './checkpoint';
 export { checkLateness as checkAssignmentLateness } from './assignment-late-policy';
